@@ -1,0 +1,68 @@
+name: run-live-tests
+
+# The 'live' group calls the PostFinance B2B test service with real credentials.
+# One cell only, never on forks, never a required check; skips when the secrets are absent.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    if: >-
+      github.repository == 'codebar-ag/laravel-postfinance-b2b' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    name: Live - P8.5 - L13.* - prefer-stable
+
+    steps:
+      - name: Check secrets
+        id: secrets
+        env:
+          POSTFINANCE_B2B_USERNAME: ${{ secrets.POSTFINANCE_B2B_USERNAME }}
+          POSTFINANCE_B2B_PASSWORD: ${{ secrets.POSTFINANCE_B2B_PASSWORD }}
+          POSTFINANCE_B2B_WSDL: ${{ secrets.POSTFINANCE_B2B_WSDL }}
+        run: |
+          if [ -n "$POSTFINANCE_B2B_USERNAME" ] && [ -n "$POSTFINANCE_B2B_PASSWORD" ] && [ -n "$POSTFINANCE_B2B_WSDL" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::PostFinance B2B secrets are not set, skipping the live tests."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout code
+        if: steps.secrets.outputs.available == 'true'
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup PHP
+        if: steps.secrets.outputs.available == 'true'
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: 8.5
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo, openssl
+          coverage: none
+
+      - name: Install dependencies
+        if: steps.secrets.outputs.available == 'true'
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: Run live tests
+        if: steps.secrets.outputs.available == 'true'
+        env:
+          POSTFINANCE_B2B_USERNAME: ${{ secrets.POSTFINANCE_B2B_USERNAME }}
+          POSTFINANCE_B2B_PASSWORD: ${{ secrets.POSTFINANCE_B2B_PASSWORD }}
+          POSTFINANCE_B2B_WSDL: ${{ secrets.POSTFINANCE_B2B_WSDL }}
+          POSTFINANCE_B2B_TESTS_PAYER_ID: ${{ secrets.POSTFINANCE_B2B_TESTS_PAYER_ID }}
+          POSTFINANCE_B2B_TESTS_BILLER_ID: ${{ secrets.POSTFINANCE_B2B_TESTS_BILLER_ID }}
+          POSTFINANCE_B2B_TESTS_TRANSACTION_ID: ${{ secrets.POSTFINANCE_B2B_TESTS_TRANSACTION_ID }}
+        run: |
+          cp phpunit.xml.dist phpunit.xml
+          composer test-live
