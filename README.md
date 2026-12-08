@@ -17,7 +17,7 @@ where you can send and receive your invoices electronically.
 
 | Package |     PHP     | Laravel | 
 |:-------:|:-----------:|:-------:|
-| v14.x   |     8.5     |   13    |
+| v14.x   |    8.5.*    |  ^13.0  |
 | v12.0.0 | ^8.2 - ^8.4 |  12.x   |
 | v11.0.0 | ^8.2 - ^8.3 |  11.x   |
 

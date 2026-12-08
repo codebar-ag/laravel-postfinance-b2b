@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-postfinance-b2b` will be documented in this file.
 
+## Unreleased
+
+### Changed
+- Tests that call the PostFinance test service are in the `live` group: `composer test` runs offline, `composer test-live` runs the live group; CI runs the group in one optional job.
+
 ## v14.0.0 - 2026-12-08
 
 ### Breaking
@@ -15,7 +20,6 @@ All notable changes to `laravel-postfinance-b2b` will be documented in this file
 ### Changed
 - Allow `guzzlehttp/guzzle` ^8 (^7.8 stays supported).
 - Allow `pestphp/pest` ^5 for development.
-- Tests that call the PostFinance test service are in the `live` group: `composer test` runs offline, `composer test-live` runs the live group.
 - Upgrade the SOAP stack to `phpro/soap-client` ^6.3 and `php-soap/psr18-wsse-middleware` ^4.2 (the 3.x / 2.x lines do not support PHP 8.5). Messages are still encoded and decoded by ext-soap into the same `Client\Type` classes; the public API is unchanged.
 
 ### Removed
