@@ -27,10 +27,14 @@
     "monolog/monolog": "^3.8",
     "nyholm/psr7": "^1.8",
     "php-http/logger-plugin": "^1.4.0",
-    "php-soap/psr18-wsse-middleware": "^2.5.0 <2.7.0",
-    "phpro/soap-client": "^3.4.1",
-    "robrichards/wse-php": "^2.0.3",
-    "spatie/laravel-package-tools": "^1.19"
+    "php-soap/engine": "^2.22",
+    "php-soap/ext-soap-engine": "^1.13",
+    "php-soap/psr18-transport": "^2.2",
+    "php-soap/psr18-wsse-middleware": "^4.2",
+    "php-standard-library/foundation": "^6.1",
+    "phpro/soap-client": "^6.3",
+    "spatie/laravel-package-tools": "^1.19",
+    "symfony/cache": "^7.4|^8.0"
   },
   "require-dev": {
     "larastan/larastan": "^v3.1",
@@ -41,9 +45,6 @@
     "phpstan/phpstan-deprecation-rules": "^2.0",
     "phpstan/phpstan-phpunit": "^2.0",
     "spatie/laravel-ray": "^1.39"
-  },
-  "conflict": {
-    "php-standard-library/php-standard-library": "*"
   },
   "autoload": {
     "psr-4": {
