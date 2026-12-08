@@ -13,4 +13,4 @@ it('b2b service executePing test', function () {
     $response = $client->executePing(new ExecutePing(null, $payerId, null, null));
 
     expect($response->getExecutePingResult())->toBeNumeric();
-})->group('get', 'test');
+})->group('live', 'get', 'test');
