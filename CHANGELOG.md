@@ -6,6 +6,7 @@ All notable changes to `laravel-postfinance-b2b` will be documented in this file
 
 ### Changed
 - Tests that call the PostFinance test service are in the `live` group: `composer test` runs offline, `composer test-live` runs the live group; CI runs the group in one optional job.
+- PHP 8.6 and later are supported (`require.php` `^8.5`).
 
 ## v14.0.0 - 2026-12-08
 
