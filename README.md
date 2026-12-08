@@ -17,9 +17,16 @@ where you can send and receive your invoices electronically.
 
 | Package |     PHP     | Laravel | 
 |:-------:|:-----------:|:-------:|
-| v13.0.0 |    8.5.*    |  13.x   |
+| v14.x   |    ^8.5     |  ^13.0  |
 | v12.0.0 | ^8.2 - ^8.4 |  12.x   |
 | v11.0.0 | ^8.2 - ^8.3 |  11.x   |
+
+### ⬆️ Upgrading to v14
+
+v14 requires PHP 8.5 and Laravel 13; PHP 8.2–8.4 and Laravel 12 are no longer supported.
+Internally the SOAP stack moved to `phpro/soap-client` 6 and `php-soap/psr18-wsse-middleware` 4
+(the old lines do not run on PHP 8.5); the public API is unchanged. The version jumps from v12
+straight to v14 to align with the other codebar-ag packages; there is no v13 release.
 
 ## ⚙️ Installation
 
@@ -42,6 +49,13 @@ Invoice download web services provided by PostFinance
 
 ## 🚧 Testing
 
+Run the default test suite. It works offline and never calls PostFinance:
+
+```bash
+composer test
+```
+
+The tests in the `live` group call the PostFinance B2B test service with real credentials.
 Copy your own phpunit.xml-file.
 
 ```bash
@@ -63,10 +77,10 @@ Modify environment variables in the phpunit.xml-file:
     <env name="POSTFINANCE_B2B_TESTS_FILE_TYPE" value="RGXMLSIG"/>
 ```
 
-Run the tests:
+Then run the live group on purpose:
 
 ```bash
-./vendor/bin/pest
+composer test-live
 ```
 
 ## 📝 Changelog
@@ -78,7 +92,7 @@ Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed re
 Please see [CONTRIBUTING](.github/CONTRIBUTING.md) for details.
 
 ```bash
-POSTFINANCE_B2B_USERNAME=xxxxx POSTFINANCE_B2B_PASSWORD='XXXXX' POSTFINANCE_B2B_DEBUG=true composer test
+composer test
 ```
 
 ### Code Style

@@ -17,4 +17,4 @@ it('b2b service downloadFile test', function () {
     $client = PostfinanceClientFactory::factory($config);
     $client->downloadFile(new GetInvoicePayer($payerId, $billerId, $transactionId, $fileType));
 
-})->group('get', 'test')->only();
+})->group('live', 'get', 'test')->only();

@@ -19,7 +19,7 @@
     }
   ],
   "require": {
-    "php": "8.5.*",
+    "php": "^8.5",
     "ext-soap": "*",
     "ext-xsl": "*",
     "guzzlehttp/guzzle": "^7.8|^8.0",
@@ -58,8 +58,9 @@
   },
   "scripts": {
     "analyse": "vendor/bin/phpstan analyse",
-    "test": "vendor/bin/pest --no-coverage",
-    "test-coverage": "vendor/bin/pest --coverage",
+    "test": "vendor/bin/pest --no-coverage --exclude-group=live",
+    "test-live": "vendor/bin/pest --no-coverage --group=live",
+    "test-coverage": "vendor/bin/pest --coverage --exclude-group=live",
     "format": "vendor/bin/pint"
   },
   "config": {
