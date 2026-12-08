@@ -12,30 +12,35 @@
   "license": "MIT",
   "authors": [
     {
-        "name": "Sebastian Bürgin-Fix",
-        "email": "helpdesk@codebar.ch",
-        "homepage": "https://www.codebar.ch",
-        "role": "Software-Engineer"
+      "name": "Sebastian Bürgin-Fix",
+      "email": "helpdesk@codebar.ch",
+      "homepage": "https://www.codebar.ch",
+      "role": "Software-Engineer"
     }
   ],
   "require": {
-    "php": "8.2.*|8.3.*|8.4.*",
+    "php": "8.5.*",
     "ext-soap": "*",
     "ext-xsl": "*",
-    "guzzlehttp/guzzle": "^7.8",
-    "illuminate/contracts": "^12.0",
+    "guzzlehttp/guzzle": "^7.8|^8.0",
+    "illuminate/contracts": "^13.0",
     "monolog/monolog": "^3.8",
     "nyholm/psr7": "^1.8",
     "php-http/logger-plugin": "^1.4.0",
-    "php-soap/psr18-wsse-middleware": "^2.5.0 <2.7.0",
-    "phpro/soap-client": "^3.4.1",
-    "spatie/laravel-package-tools": "^1.19"
+    "php-soap/engine": "^2.22",
+    "php-soap/ext-soap-engine": "^1.13",
+    "php-soap/psr18-transport": "^2.2",
+    "php-soap/psr18-wsse-middleware": "^4.2",
+    "php-standard-library/foundation": "^6.1",
+    "phpro/soap-client": "^6.3",
+    "spatie/laravel-package-tools": "^1.19",
+    "symfony/cache": "^7.4|^8.0"
   },
   "require-dev": {
-    "laravel/pint": "^1.21",
     "larastan/larastan": "^v3.1",
-    "orchestra/testbench": "^10.0",
-    "pestphp/pest": "^3.7",
+    "laravel/pint": "^1.21",
+    "orchestra/testbench": "^11.0",
+    "pestphp/pest": "^3.7|^4.0|^5.0",
     "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan-deprecation-rules": "^2.0",
     "phpstan/phpstan-phpunit": "^2.0",
@@ -53,7 +58,7 @@
   },
   "scripts": {
     "analyse": "vendor/bin/phpstan analyse",
-    "test": "vendor/bin/pest",
+    "test": "vendor/bin/pest --no-coverage",
     "test-coverage": "vendor/bin/pest --coverage",
     "format": "vendor/bin/pint"
   },
