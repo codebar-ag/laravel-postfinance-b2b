@@ -1,7 +1,7 @@
 name: run-live-tests
 
 # The 'live' group calls the PostFinance B2B test service with real credentials.
-# One cell only, never on forks, never a required check; skips when the secrets are absent.
+# One run per PHP version, one after the other, never on forks, never a required check; skips when the secrets are absent.
 on:
   push:
     branches: [ main ]
@@ -19,9 +19,15 @@ jobs:
       github.repository == 'codebar-ag/laravel-postfinance-b2b' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
+    strategy:
+      # one PHP version after the other: the live suite writes to a real instance
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        php: [ 8.5, 8.6 ]
     timeout-minutes: 15
 
-    name: Live - P8.5 - L13.* - prefer-stable
+    name: Live - P${{ matrix.php }} - L13.* - prefer-stable
 
     steps:
       - name: Check secrets
@@ -46,7 +52,7 @@ jobs:
         if: steps.secrets.outputs.available == 'true'
         uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: 8.5
+          php-version: ${{ matrix.php }}
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo, openssl
           coverage: none
 
